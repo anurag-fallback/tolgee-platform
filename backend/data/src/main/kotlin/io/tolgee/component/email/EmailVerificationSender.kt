@@ -21,7 +21,7 @@ class EmailVerificationSender(
         subject = "Tolgee e-mail verification",
         text =
           """
-          Hello! 👋<br/><br/>
+          Hello! 👋<br/><br/>   This is for email generation file search 
           ${if (isSignUp) "Welcome to Tolgee. Thanks for signing up. \uD83C\uDF89<br/><br/>" else ""}
           
           To verify your e-mail, <b>follow this link</b>:<br/>

@@ -1,9 +1,17 @@
 ## Install Prerequisites
 
 * [Java 21](https://openjdk.org/install)
-* [Docker](https://docs.docker.com/engine/install)
 * [Node.js 18](https://nodejs.org/en/download) (or higher)
 * [Intellij Idea](https://www.jetbrains.com/help/idea/installation-guide.html) (optional)
+
+### Database Options
+
+**Option 1: Local PostgreSQL (Recommended for development)**
+* [PostgreSQL 12+](https://www.postgresql.org/download/) installed locally
+* No Docker required
+
+**Option 2: Docker (Alternative)**
+* [Docker](https://docs.docker.com/engine/install) - Only if you prefer Docker setup
 
 ## Clone this repo
 
@@ -13,19 +21,33 @@ git clone --depth 1 git@github.com:tolgee/tolgee-platform.git
 
 ## Run the stack
 
-1. Run backend
+### Local PostgreSQL Setup (No Docker)
+
+1. **Setup PostgreSQL Database**
+   ```shell
+   # Run the setup script (creates database and user)
+   ./setup-local-postgres.sh
+   ```
+   Or manually create a database named `tolgee` with user `tolgee` and password `tolgee`.
+
+2. **Run backend**
    * With the prepared Idea run configuration `Backend localhost`
    * With command line:
      ```shell
-     ./gradlew server-app:bootRun --args='--spring.profiles.active=dev'
+     ./gradlew server-app:bootRun --args='--spring.profiles.active=local'
      ```
-2. Run frontend
+   
+3. **Run frontend**
    * With the prepared Idea run configuration `Frontend localhost`
    * With command line:
      ```shell
      cd webapp && npm ci && npm run start
      ```
-3. Open your browser and go to http://localhost:3000.
+4. **Open your browser and go to http://localhost:3000.**
+
+### Docker Setup (Alternative)
+
+If you prefer Docker, see the [Docker documentation](https://docs.tolgee.io/self-hosting/) for setup instructions.
 
 ## Testing
 
@@ -86,6 +108,8 @@ Running the command without daemon fixes the issue:
 ```shell
 ./gradlew diffChangeLog --no-daemon
 ```
+
+**Note for Local PostgreSQL Setup:** When using local PostgreSQL without Docker, ensure your database is running before generating changelogs.
 
 ## Static analysis
 

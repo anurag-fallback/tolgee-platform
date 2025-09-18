@@ -53,24 +53,10 @@ def getE2eTestsToRun() {
 
 task waitForRunningContainer(type: Task, group: "e2e") {
     doLast {
-        while (true) {
-            def pb = new ProcessBuilder("docker", "compose", "logs", "-f")
-            pb.directory(new File(E2E_DIR))
-            def proc = pb.start()
-            BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()))
-            String s = null
-            while ((s = stdInput.readLine()) != null) {
-                println(s)
-                if (s.contains("Tomcat started on port")) {
-                    return
-                }
-            }
-            if (proc.exitValue() != 0) {
-                throw new RuntimeException("docker compose logs returned non zero exit code")
-            }
-        }
+        println "Waiting for application to start..."
+        println "Please ensure your local Tolgee application is running on port 8080"
+        Thread.sleep(5000)
     }
-    timeout = Duration.ofSeconds(120)
 }
 
 task installE2eDeps(type: Exec, group: "e2e") {
@@ -84,15 +70,13 @@ task installE2eDeps(type: Exec, group: "e2e") {
 }
 
 task runE2e(type: Exec, group: "e2e") {
-    dependsOn "runDockerE2e", "installE2eDeps"
+    dependsOn "installE2eDeps"
     def specs = getE2eTestsToRun().join(",")
 
-    environment     "CYPRESS_HOST", "http://localhost:8201"
+    environment     "CYPRESS_HOST", "http://localhost:8080"
     commandLine npmCommandName, "run", "cy:run", "--", "--spec", specs
 
     workingDir E2E_DIR
-
-    finalizedBy "saveServerLogs", "stopDockerE2e", "cleanupDockerE2e"
 }
 
 task printE2eGroups() {
@@ -104,19 +88,18 @@ task printE2eGroups() {
     }
 }
 
-task saveServerLogs(type: Exec, group: "e2E") {
-    commandLine "bash", "-c", "docker compose logs > server.log"
-    workingDir E2E_DIR
+task saveServerLogs(type: Task, group: "e2E") {
+    doLast {
+        println "Server logs saving is not applicable when running without Docker"
+    }
 }
 
 task openE2e(type: Exec, group: "e2e") {
-    dependsOn "runDockerE2e", "installE2eDeps"
+    dependsOn "installE2eDeps"
 
     commandLine npmCommandName, "run", "cy:open"
 
     workingDir E2E_DIR
-
-    finalizedBy "stopDockerE2e", "cleanupDockerE2e"
 }
 
 task openE2eDev(type: Exec, group: "e2e") {
@@ -127,29 +110,33 @@ task openE2eDev(type: Exec, group: "e2e") {
     workingDir E2E_DIR
 }
 
-task runDockerE2e(type: Exec, group: "e2e") {
-    dependsOn "tagDockerLocal"
-    commandLine "docker", "compose", "up", "-d"
-    workingDir E2E_DIR
-    finalizedBy "waitForRunningContainer"
+task runDockerE2e(type: Task, group: "e2e") {
+    doLast {
+        println "Docker E2E tasks are not available when running without Docker"
+        println "Please start your local Tolgee application on port 8080"
+    }
 }
 
-task runDockerE2eDev(type: Exec, group: "e2e") {
-    commandLine "docker", "compose", "up", "-d", "fakesmtp"
-    workingDir E2E_DIR
+task runDockerE2eDev(type: Task, group: "e2e") {
+    doLast {
+        println "Docker E2E dev tasks are not available when running without Docker"
+    }
 }
 
-task stopDockerE2e(type: Exec, group: "e2e") {
-    commandLine "docker", "compose", "stop"
-    workingDir E2E_DIR
+task stopDockerE2e(type: Task, group: "e2e") {
+    doLast {
+        println "Docker stop tasks are not available when running without Docker"
+    }
 }
 
-task cleanupDockerE2e(type: Exec, group: "e2e") {
-    commandLine "docker", "compose", "rm", "-f"
-    workingDir E2E_DIR
+task cleanupDockerE2e(type: Task, group: "e2e") {
+    doLast {
+        println "Docker cleanup tasks are not available when running without Docker"
+    }
 }
 
-task tagDockerLocal(type: Exec) {
-    dependsOn "docker"
-    commandLine "docker", "tag", "tolgee/tolgee", "tolgee/tolgee:local"
+task tagDockerLocal(type: Task) {
+    doLast {
+        println "Docker tagging tasks are not available when running without Docker"
+    }
 }

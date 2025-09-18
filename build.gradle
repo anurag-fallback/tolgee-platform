@@ -62,10 +62,7 @@ project(':server-app').afterEvaluate {
     }
 
     apply from: "./gradle/webapp.gradle"
-    apply from: "./gradle/docker.gradle"
     apply from: "./gradle/e2e.gradle"
-
-    project.tasks.findByName("docker").mustRunAfter(copyDist)
 
     task packResources(type: Zip) {
         dependsOn "unpack"
@@ -93,22 +90,14 @@ project(':server-app').afterEvaluate {
 
     task startDbChangelogContainer {
         doLast {
-            exec {
-                ignoreExitValue = true
-                commandLine "docker", "rm", "--force", "--volumes", dbSchemaContainerName
-            }
-            exec {
-                commandLine "docker", "run", "-e", "POSTGRES_PASSWORD=postgres", "-d", "-p55538:5432", "--name", dbSchemaContainerName, "postgres:13"
-            }
-            Thread.sleep(5000)
+            println "Starting local PostgreSQL database for changelog generation..."
+            println "Please ensure PostgreSQL is running on localhost:5432 with user 'postgres' and password 'postgres'"
         }
     }
 
-    task stopDbChangelogContainer(type: Exec) {
-        commandLine "docker", "rm", "--force", "--volumes", dbSchemaContainerName
-        mustRunAfter project(':data').tasks.findByName("diffChangelog")
-        if (gradle.ext.eeAppDirectoryExists) {
-            mustRunAfter project(':ee-app').tasks.findByName("diffChangelog")
+    task stopDbChangelogContainer {
+        doLast {
+            println "Local PostgreSQL changelog container management is not needed when running without Docker"
         }
     }
 

@@ -23,7 +23,7 @@ class InvitationEmailSender(
         subject = "Invitation to Tolgee",
         text =
           """
-          Hello! 👋<br/><br/>
+          Hello! 👋<br/><br/> 
           Good news. ${getInvitationSentence(invitation)}<br/><br/>
           
           To accept the invitation, <b>follow this link</b>:<br/>

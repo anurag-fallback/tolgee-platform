@@ -15,6 +15,7 @@ An open-source alternative to Crowdin, Phrase, or Lokalise
 ![example workflow](https://github.com/tolgee/tolgee-platform/actions/workflows/test.yml/badge.svg)
 ![kotlin](https://img.shields.io/github/languages/top/tolgee/tolgee-platform)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff)](https://hub.docker.com/repository/docker/tolgee/tolgee)
+[![Local Development](https://img.shields.io/badge/Local%20Development-PostgreSQL-336791?logo=postgresql&logoColor=fff)](RUNNING_WITHOUT_DOCKER.md)
 [![github release](https://img.shields.io/github/v/release/tolgee/tolgee-platform?label=GitHub%20Release)](https://github.com/tolgee/tolgee-platform/releases/latest)
 ![licence](https://img.shields.io/badge/license-Apache%202%20%2F%20Tolgee%20EL-blue)
 [![github stars](https://img.shields.io/github/stars/tolgee/tolgee-js?style=social&label=Tolgee%20JS)](https://github.com/tolgee/tolgee-js)
@@ -90,9 +91,33 @@ The docs cover all aspects of using Tolgee. Some highlights include:
 
 ## Getting Started 🚀
 
-1. Sign up at [app.tolgee.io](https://app.tolgee.io/sign_up) or access your self-hosted instance
+### Using Tolgee Cloud
+1. Sign up at [app.tolgee.io](https://app.tolgee.io/sign_up)
 2. Create a project
 3. Follow a guide in the integration section of your project
 4. Have fun!
 
+### Self-hosted with Docker
+See our [Docker documentation](https://docs.tolgee.io/self-hosting/) for containerized deployment.
+
+### Local Development (No Docker)
+For development without Docker, see [RUNNING_WITHOUT_DOCKER.md](RUNNING_WITHOUT_DOCKER.md) for setup with local PostgreSQL.
+
 ![Integration guides](Tolgee-integration.gif)
+
+## Report a Bug
+
+For filing bugs, suggesting improvements, or requesting new features, please open an [issue](https://github.com/tolgee/tolgee-platform/issues).
+
+## How to contribute
+
+You wanna contribute? Great to hear that! You can start [right away](CONTRIBUTING.md)!
+
+## Contributors
+
+<a href="https://github.com/tolgee/tolgee-platform/graphs/contributors">
+  <img alt="contributors" src="https://contrib.rocks/image?repo=tolgee/tolgee-platform"/>
+</a>
+
+Let us know what you think! #FeedbackWanted ❤️
+# vishvaLingo
