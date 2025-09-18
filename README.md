@@ -96,19 +96,3 @@ The docs cover all aspects of using Tolgee. Some highlights include:
 4. Have fun!
 
 ![Integration guides](Tolgee-integration.gif)
-
-## Report a Bug
-
-For filing bugs, suggesting improvements, or requesting new features, please open an [issue](https://github.com/tolgee/tolgee-platform/issues).
-
-## How to contribute
-
-You wanna contribute? Great to hear that! You can start [right away](CONTRIBUTING.md)!
-
-## Contributors
-
-<a href="https://github.com/tolgee/tolgee-platform/graphs/contributors">
-  <img alt="contributors" src="https://contrib.rocks/image?repo=tolgee/tolgee-platform"/>
-</a>
-
-Let us know what you think! #FeedbackWanted ❤️
