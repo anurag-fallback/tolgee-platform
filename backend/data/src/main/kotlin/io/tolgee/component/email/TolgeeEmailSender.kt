@@ -41,7 +41,7 @@ class TolgeeEmailSender(
 
     helper.addInline(
       "logo.png",
-      { ClassPathResource("tolgee-logo.png").inputStream },
+      { ClassPathResource("alj_tls.png").inputStream },
       "image/png",
     )
 
