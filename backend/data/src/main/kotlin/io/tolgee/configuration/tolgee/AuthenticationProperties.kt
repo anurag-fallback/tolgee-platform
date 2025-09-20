@@ -84,7 +84,7 @@ class AuthenticationProperties(
         "When SSO is enabled, users can still register via SSO, " +
         "even if this setting is set to `false`.",
   )
-  var registrationsAllowed: Boolean = false,
+  var registrationsAllowed: Boolean = true,
   @E2eRuntimeMutable
   @DocProperty(
     description =

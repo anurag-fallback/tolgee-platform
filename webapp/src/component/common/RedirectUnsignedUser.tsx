@@ -11,7 +11,9 @@ import {
 const PATHS_NOT_TO_REMEMBER = [LINKS.PROJECTS, LINKS.LOGIN, LINKS.ROOT];
 
 export const RedirectUnsignedUser: React.FC = ({ children }) => {
-  const shouldRedirect = useGlobalContext((c) => !c.auth.allowPrivate);
+  const shouldRedirect = useGlobalContext((c) => {
+    return !c.auth.allowPrivate;
+  });
 
   const history = useHistory();
   const currentLocation = history.location.pathname + history.location.search;

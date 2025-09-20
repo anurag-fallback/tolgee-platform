@@ -1,6 +1,6 @@
 tolgee:
   authentication:
-    registrationsAllowed: false
+    registrationsAllowed: true
     initialUsername: admin
     initialPassword: admin
   rateLimits:

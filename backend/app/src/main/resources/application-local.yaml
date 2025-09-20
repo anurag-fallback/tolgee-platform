@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tolgee
+    username: tolgee
+    password: tolgee
+
+tolgee:
+  postgres-autostart:
+    enabled: false
+  file-storage:
+    fs-data-path: ./data
+  authentication:
+    enabled: true
+  cache:
+    enabled: true
+    use-redis: false
+    default-ttl: 1200000
+  smtp.:
+    host: smtp.gmail.com
+    port: 587 # Common port for TLS
+    username: shriramduloth@gmail.com
+    password: joxxlbemmlxzpjqi
+#    password: Ghassan@2020
+    auth: true
+    tls-enabled: true
+    from: Shri Ram <shriramduloth@gmail.com>
+ #    from: SapHybrisDevSRVC <SapHybrisDevSRVC@alj.com>
+#    ssl-enabled: true
+#    tls-required: true
+
+
+#    smtp:
+#      auth: true
+#      from: Tolgee <no-reply@mydomain.com>
+#      host: email-smtp.regional-region.amazonaws.com
+#      password: 'omg/my/password'
+#      port: 465
+#      ssl-enabled: true
+#      username: user@company.com
+
+server:
+  compression:
+    enabled: true
+    mime-types: "text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json"
+    min-response-size: 1024
+  error:
+    include-exception: false
+    include-stacktrace: never
+  tomcat:
+    max-part-count: 500
+
+management:
+  health:
+    ldap:
+      enabled: false
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

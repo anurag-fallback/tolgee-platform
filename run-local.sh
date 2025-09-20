@@ -10,6 +10,7 @@ set -e
 echo "🚀 Starting Tolgee in local development mode..."
 
 # Check Java version first
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
 echo "🔍 Checking Java version..."
 if ! ./check-java.sh; then
     echo "❌ Java version check failed. Please install Java 21 first."

@@ -3,7 +3,6 @@ build
 **/application-dev.properties
 **/application-dev.yaml
 **/application-dev-*.yaml
-**/application-local.yaml
 **/application-postgres.yaml
 **/application-testing.yaml
 

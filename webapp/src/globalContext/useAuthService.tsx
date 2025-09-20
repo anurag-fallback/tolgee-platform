@@ -40,6 +40,9 @@ export function getRedirectUrl(userId?: number) {
 export const useAuthService = (
   initialData: ReturnType<typeof useInitialDataService>
 ) => {
+  if (import.meta.env.VITE_DISABLE_AUTO_LOGIN === 'true') {
+    tokenService.disposeToken();
+  }
   const loginLoadable = useApiMutation({
     url: '/api/public/generatetoken',
     method: 'post',
@@ -209,12 +212,18 @@ export const useAuthService = (
   }
 
   async function handleAfterLogin({ accessToken }: JwtAuthenticationResponse) {
+    if (import.meta.env.VITE_DISABLE_AUTO_LOGIN === 'true') {
+      return;
+    }
     // don't re-render the page yet
     tokenService.setToken(accessToken!);
     await handleAcceptInvitation();
     // now set the JWT, when we are already redirecting
-    setUserId(tokenService.getUserId(accessToken));
-    setJwtToken(accessToken!);
+    setUserId(accessToken.userId);
+    console.log("About to call setJwtToken");
+    await setJwtToken(accessToken.jwtToken);
+    console.log("About to call redirectAfterLogin");
+    actions.redirectAfterLogin();
   }
 
   const state = {
@@ -244,7 +253,13 @@ export const useAuthService = (
           content: { 'application/json': credentials },
         },
         {
+          onSuccess: (data) => {
+            console.log("Login successful:", data);
+            data.accessToken;
+            handleAfterLogin(data!);
+          },
           onError: (error) => {
+            console.error("Login error:", error);
             if (error.code === 'third_party_switch_initiated') {
               history.replace(LINKS.ACCEPT_AUTH_PROVIDER_CHANGE.build());
             }
